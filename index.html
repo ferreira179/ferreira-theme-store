@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FERREIRA THEME STORE</title>
+<style>
+:root{--bg:#080b14;--panel:#111827;--panel2:#172235;--blue:#1688ff;--cyan:#48d7ff;--text:#f5f8ff;--muted:#9eabc1;--focus:#70c6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#112d55 0%,#080b14 55%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #23334d;background:#080b14dd;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:13px}.logo{font-weight:900;font-size:27px;letter-spacing:-2px;color:#fff;text-shadow:0 0 18px #1688ff;border:2px solid #1688ff;border-radius:10px;padding:4px 9px;background:#0d1c35}.brandname{font-weight:800;letter-spacing:1.4px;font-size:15px}.brandname span{display:block;color:var(--cyan);font-size:10px;letter-spacing:3px;margin-top:4px}
+.status{color:#9bb7d9;font-size:12px;display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;background:#42e6a4;border-radius:50%;box-shadow:0 0 8px #42e6a4}
+main{max-width:1320px;margin:auto;padding:28px 4vw 70px}.hero{min-height:300px;border:1px solid #244c83;border-radius:22px;overflow:hidden;background:linear-gradient(110deg,#08182d 0%,#102d58 45%,#05101e 100%);position:relative;padding:38px 42px;display:flex;align-items:center;box-shadow:0 18px 50px #0005}
+.hero:before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:5%;top:-90px;background:radial-gradient(circle,#1688ff55,transparent 65%);}.hero:after{content:"FTS";position:absolute;right:7%;font-size:clamp(100px,22vw,240px);font-weight:900;letter-spacing:-20px;color:#ffffff09;transform:rotate(-8deg)}
+.hero-content{position:relative;z-index:1;max-width:620px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:3px}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.04;margin:12px 0}.hero p{color:#c0d0e6;max-width:470px;line-height:1.6}.btn{border:0;border-radius:9px;background:linear-gradient(90deg,#0877ff,#00a9ff);color:white;font-weight:bold;padding:13px 18px;cursor:pointer;box-shadow:0 7px 22px #007bff44}.btn.secondary{background:#17263b;border:1px solid #345071;box-shadow:none}.section-head{display:flex;align-items:end;justify-content:space-between;margin:32px 0 15px}.section-head h2{margin:0;font-size:22px}.section-head small{color:var(--muted)}.nav{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.nav button{background:#121b2b;color:#dce8f8;border:1px solid #263953;padding:10px 14px;border-radius:9px;cursor:pointer}.nav button.active,.nav button:focus{outline:2px solid var(--focus);background:#163763}
+.search{width:100%;background:#101a2a;border:1px solid #2a3c56;color:white;border-radius:10px;padding:13px 15px;font-size:15px;margin:4px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}.card{background:#111a29;border:1px solid #22344c;border-radius:15px;overflow:hidden;transition:.18s;cursor:pointer}.card:hover,.card:focus{transform:translateY(-3px);outline:2px solid #4aa9ff}.thumb{height:145px;position:relative;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;letter-spacing:-2px;overflow:hidden;background:linear-gradient(135deg,#123f74,#10192d)}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b15aa,transparent 70%)}.thumb span{z-index:1;text-shadow:0 3px 15px #000}.tag{position:absolute;top:10px;left:10px;z-index:2;background:#007dff;color:white;border-radius:5px;padding:5px 7px;font-size:10px;font-weight:bold;letter-spacing:1px}.cardbody{padding:13px}.cardbody h3{font-size:15px;margin:0 0 6px}.cardbody p{margin:0;color:#93a5be;font-size:12px}.card-actions{display:flex;gap:8px;margin-top:12px}.card-actions button{flex:1;padding:8px;border-radius:7px;background:#18263a;border:1px solid #2a3d58;color:#dce9fb;cursor:pointer}.card-actions button.download{background:#087cff;border:0;color:white;font-weight:bold}.empty{padding:35px;color:#a9b7cb;border:1px dashed #334b68;border-radius:14px;text-align:center}.footer{border-top:1px solid #1d2c40;margin-top:45px;padding:20px 0;color:#71839d;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#detail{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}#detailbox{width:min(850px,95vw);background:#101a2b;border:1px solid #2e4b6d;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr}#detailart{min-height:300px;display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:900;background:linear-gradient(140deg,#174a85,#091321)}#detailinfo{padding:25px}#detailinfo h2{margin-top:0}#detailinfo p{color:#a8b8ce;line-height:1.6}.close{float:right;background:#26384f;color:white;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}
+@media(max-width:650px){header{padding:0 16px}.status{display:none}main{padding:18px 15px}.hero{padding:25px;min-height:260px}.hero:after{right:0;font-size:130px}#detailbox{grid-template-columns:1fr}#detailart{min-height:180px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">FTS</div><div class="brandname">FERREIRA THEME STORE<span>FREE THEMES · PS4</span></div></div>
+ <div class="status"><i class="dot"></i> STORE CONCEPT · ONLINE CATALOG</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-content"><div class="eyebrow">YOUR PS4. YOUR STYLE.</div><h1>Personalize seu<br>PlayStation.</h1><p>Descubra wallpapers gratuitos, explore coleções e monte sua biblioteca com os seus favoritos.</p><button class="btn" onclick="setView('featured')">EXPLORAR TEMAS　›</button></div>
+ </section>
+ <div class="nav" id="nav">
+  <button class="active" data-view="featured">⌂ Início</button><button data-view="all">▦ Todos os temas</button><button data-view="popular">🔥 Populares</button><button data-view="new">✦ Novidades</button><button data-view="favorites">♥ Favoritos</button><button data-view="library">↓ Minha biblioteca</button>
+ </div>
+ <input class="search" id="search" placeholder="⌕  Pesquisar temas..." aria-label="Pesquisar temas">
+ <div class="section-head"><h2 id="heading">Em destaque</h2><small id="count"></small></div>
+ <div class="grid" id="grid"></div>
+ <div class="footer"><span>FERREIRA THEME STORE · FTS</span><span>Conceito de loja gratuita para homebrew PS4</span></div>
+</main>
+<div id="detail" onclick="if(event.target.id==='detail')closeDetail()"><div id="detailbox"><div id="detailart"></div><div id="detailinfo"><button class="close" onclick="closeDetail()">✕</button><h2 id="dtitle"></h2><p id="ddesc"></p><p id="dcat"></p><button class="btn" id="dbtn"></button></div></div></div>
+<script>
+const themes=[
+{id:1,title:"Neon City",category:"Paisagens",label:"DESTAQUE",symbol:"NEON",desc:"Uma cidade futurista iluminada por neon azul.",color:"linear-gradient(135deg,#0b2d59,#06a2c7)",downloads:982},
+{id:2,title:"Ghost of Tsushima",category:"Games",label:"POPULAR",symbol:"GHOST",desc:"Atmosfera samurai e paisagens cinematográficas.",color:"linear-gradient(135deg,#6c2819,#d18c46)",downloads:876},
+{id:3,title:"Midnight Drift",category:"Carros",label:"NOVO",symbol:"DRIFT",desc:"Estética noturna, velocidade e luzes urbanas.",color:"linear-gradient(135deg,#31155b,#d21c5c)",downloads:751},
+{id:4,title:"Anime Horizon",category:"Anime",label:"POPULAR",symbol:"ANIME",desc:"Cores vibrantes e horizonte de inspiração anime.",color:"linear-gradient(135deg,#146a9c,#8b47b9)",downloads:699},
+{id:5,title:"Football Night",category:"Futebol",label:"NOVO",symbol:"FOOTBALL",desc:"Uma coleção de wallpapers para fãs de futebol.",color:"linear-gradient(135deg,#064c35,#1c9c73)",downloads:534},
+{id:6,title:"Minimal Blue",category:"Minimalista",label:"",symbol:"BLUE",desc:"Design minimalista em tons de azul profundo.",color:"linear-gradient(135deg,#092c60,#285ec2)",downloads:488},
+{id:7,title:"Space Explorer",category:"Paisagens",label:"",symbol:"SPACE",desc:"Nebulosas e uma jornada pelo espaço.",color:"linear-gradient(135deg,#25104b,#5265ce)",downloads:433},
+{id:8,title:"Racing Legends",category:"Carros",label:"",symbol:"RACING",desc:"Visual inspirado no universo automobilístico.",color:"linear-gradient(135deg,#751d22,#ec7b20)",downloads:388}
+];
+let view="featured",favorites=JSON.parse(localStorage.getItem("fts-fav")||"[]"),library=JSON.parse(localStorage.getItem("fts-lib")||"[]");
+const grid=document.getElementById("grid");
+const titles={featured:"Em destaque",all:"Todos os temas",popular:"Mais baixados",new:"Novidades",favorites:"Seus favoritos",library:"Minha biblioteca"};
+function setView(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render()}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.getElementById("search").addEventListener("input",render);
+function render(){document.getElementById("heading").textContent=titles[view]||"Temas";let q=document.getElementById("search").value.toLowerCase();let list=[...themes];if(view==="popular")list.sort((a,b)=>b.downloads-a.downloads);if(view==="new")list=list.filter(t=>t.label==="NOVO");if(view==="favorites")list=list.filter(t=>favorites.includes(t.id));if(view==="library")list=list.filter(t=>library.includes(t.id));if(q)list=list.filter(t=>(t.title+t.category+t.desc).toLowerCase().includes(q));document.getElementById("count").textContent=list.length+" temas";grid.innerHTML=list.length?list.map(t=>card(t)).join(""):'<div class="empty" style="grid-column:1/-1">Nenhum tema encontrado nesta seção.</div>'}
+function card(t){return `<article class="card" tabindex="0" onclick="openDetail(${t.id})"><div class="thumb" style="background:${t.color}">${t.label?`<b class="tag">${t.label}</b>`:""}<span>${t.symbol}</span></div><div class="cardbody"><h3>${t.title}</h3><p>${t.category} · ${t.downloads.toLocaleString("pt-BR")} downloads</p><div class="card-actions"><button onclick="event.stopPropagation();toggleFav(${t.id})">${favorites.includes(t.id)?"♥ Salvo":"♡ Favoritar"}</button><button class="download" onclick="event.stopPropagation();downloadTheme(${t.id})">${library.includes(t.id)?"✓ Salvo":"↓ Baixar"}</button></div></div></article>`}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("fts-fav",JSON.stringify(favorites));render()}
+function downloadTheme(id){if(!library.includes(id))library.push(id);localStorage.setItem("fts-lib",JSON.stringify(library));render();alert("Tema adicionado à sua biblioteca!\\n\\nProtótipo: o download real do arquivo será conectado na próxima etapa.")}
+function openDetail(id){let t=themes.find(x=>x.id===id);document.getElementById("detail").style.display="flex";document.getElementById("detailart").style.background=t.color;document.getElementById("detailart").textContent=t.symbol;document.getElementById("dtitle").textContent=t.title;document.getElementById("ddesc").textContent=t.desc;document.getElementById("dcat").textContent="Categoria: "+t.category+" · "+t.downloads.toLocaleString("pt-BR")+" downloads";let b=document.getElementById("dbtn");b.textContent=library.includes(id)?"SALVO NA BIBLIOTECA":"BAIXAR GRATUITAMENTE";b.onclick=()=>downloadTheme(id)}
+function closeDetail(){document.getElementById("detail").style.display="none"}
+render();
+</script>
+</body></html>
